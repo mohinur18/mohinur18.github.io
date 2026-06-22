@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mohinur Muhammadjonova — C# / .NET Developer</title>
+<meta name="description" content="Mohinur Muhammadjonova — C# / .NET dasturchi va Project Manager. Portfolio, tajriba, loyihalar va aloqa." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b0c10;
+    --bg-soft: #111319;
+    --card: #15171f;
+    --border: #232634;
+    --text: #e8eaf0;
+    --muted: #9aa0b0;
+    --accent: #7c5cff;
+    --accent-2: #16c8c8;
+    --ring: rgba(124, 92, 255, .35);
+  }
+  html[data-theme="light"] {
+    --bg: #f6f7fb;
+    --bg-soft: #ffffff;
+    --card: #ffffff;
+    --border: #e6e8f0;
+    --text: #14161f;
+    --muted: #5a6172;
+    --accent: #6a45ff;
+    --accent-2: #0bb;
+    --ring: rgba(106, 69, 255, .25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background .3s, color .3s;
+  }
+  h1, h2, h3, .brand { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  section { padding: 90px 0; }
+  .accent { color: var(--accent); }
+
+  /* ---------- NAV ---------- */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--bg) 75%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 9px; }
+  .brand .dot {
+    width: 30px; height: 30px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px;
+  }
+  .nav-links { display: flex; gap: 26px; align-items: center; }
+  .nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-actions { display: flex; gap: 10px; align-items: center; }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); cursor: pointer; font-size: 16px;
+    display: grid; place-items: center; transition: .2s;
+  }
+  .icon-btn:hover { border-color: var(--accent); }
+  .lang-switch { display: flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .lang-switch button {
+    border: 0; background: transparent; color: var(--muted); padding: 8px 11px;
+    cursor: pointer; font-size: 13px; font-weight: 600; transition: .2s;
+  }
+  .lang-switch button.active { background: var(--accent); color: #fff; }
+  .burger { display: none; }
+
+  /* ---------- HERO ---------- */
+  .hero { padding-top: 150px; position: relative; }
+  .hero::before {
+    content: ""; position: absolute; top: -120px; right: -120px; width: 460px; height: 460px;
+    background: radial-gradient(circle, var(--ring), transparent 70%); pointer-events: none; z-index: -1;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr .9fr; gap: 50px; align-items: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600;
+    color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 22px;
+  }
+  .badge .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0 var(--accent-2); animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 70%, transparent); } 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  .hero h1 { font-size: 52px; line-height: 1.1; font-weight: 800; letter-spacing: -1px; margin-bottom: 18px; }
+  .hero h1 .grad { background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p.lead { font-size: 18px; color: var(--muted); max-width: 540px; margin-bottom: 30px; }
+  .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px; padding: 13px 24px; border-radius: 12px;
+    font-weight: 600; font-size: 15px; cursor: pointer; border: 1px solid transparent; transition: .2s;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px var(--ring); }
+  .btn-ghost { background: var(--card); border-color: var(--border); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  .avatar-wrap { position: relative; justify-self: center; }
+  .avatar {
+    width: 280px; height: 280px; border-radius: 28px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; font-family: 'Space Grotesk'; font-weight: 700;
+    font-size: 92px; color: #fff; box-shadow: 0 30px 60px var(--ring); position: relative; overflow: hidden;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .float-card {
+    position: absolute; background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 12px 16px; box-shadow: 0 14px 30px rgba(0,0,0,.25);
+    font-size: 13px; font-weight: 600;
+  }
+  .float-card .small { color: var(--muted); font-weight: 500; font-size: 11px; }
+  .fc-1 { top: 18px; left: -34px; }
+  .fc-2 { bottom: 22px; right: -30px; }
+
+  /* ---------- STATS ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 70px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+  .stat .num { font-family: 'Space Grotesk'; font-size: 34px; font-weight: 700; color: var(--accent); }
+  .stat .lbl { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+  /* ---------- SECTION HEAD ---------- */
+  .sec-head { margin-bottom: 44px; }
+  .sec-head .kicker { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; }
+  .sec-head h2 { font-size: 36px; font-weight: 800; letter-spacing: -.5px; margin-top: 8px; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
+  .about-grid p { color: var(--muted); margin-bottom: 16px; font-size: 16px; }
+  .info-list { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 8px 22px; }
+  .info-list .row { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .info-list .row:last-child { border-bottom: 0; }
+  .info-list .k { color: var(--muted); }
+  .info-list .v { font-weight: 600; }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
+  .skill-card h3 { font-size: 17px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+  .skill-card h3 .ic { width: 30px; height: 30px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 15%, transparent); display: grid; place-items: center; font-size: 15px; }
+  .bar { margin-bottom: 15px; }
+  .bar .top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .bar .top span:last-child { color: var(--muted); }
+  .bar .track { height: 7px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .bar .fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; width: 0; transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+  .tl-item { position: relative; margin-bottom: 34px; }
+  .tl-item::before { content: ""; position: absolute; left: -30px; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 4px solid var(--bg); }
+  .tl-item .date { color: var(--accent); font-size: 13px; font-weight: 600; }
+  .tl-item h3 { font-size: 19px; margin: 4px 0; }
+  .tl-item .org { color: var(--muted); font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+  .tl-item p { color: var(--muted); font-size: 15px; }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .proj { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; transition: .25s; }
+  .proj:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+  .proj .thumb { height: 130px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; color: #fff; font-family: 'Space Grotesk'; font-weight: 700; font-size: 26px; }
+  .proj:nth-child(2) .thumb { background: linear-gradient(135deg, #ff7a59, #ff4d8d); }
+  .proj:nth-child(3) .thumb { background: linear-gradient(135deg, #16c8c8, #2bd67b); }
+  .proj:nth-child(4) .thumb { background: linear-gradient(135deg, #6a45ff, #b06bff); }
+  .proj:nth-child(5) .thumb { background: linear-gradient(135deg, #f7b733, #fc4a1a); }
+  .proj:nth-child(6) .thumb { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+  .proj .body { padding: 20px; }
+  .proj .tag { font-size: 12px; color: var(--accent); font-weight: 600; }
+  .proj h3 { font-size: 18px; margin: 6px 0; }
+  .proj p { color: var(--muted); font-size: 14px; }
+  .proj .go { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; color: var(--accent); font-size: 13px; font-weight: 600; }
+  .proj:hover .go { gap: 9px; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .contact-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; display: flex; align-items: center; gap: 16px; margin-bottom: 16px; transition: .2s; }
+  .contact-card:hover { border-color: var(--accent); transform: translateX(4px); }
+  .contact-card .ic { width: 46px; height: 46px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 14%, transparent); display: grid; place-items: center; font-size: 20px; }
+  .contact-card .k { color: var(--muted); font-size: 13px; }
+  .contact-card .v { font-weight: 600; }
+  form { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
+  form label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 6px; }
+  form input, form textarea {
+    width: 100%; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; color: var(--text); font-family: inherit; font-size: 14px; margin-bottom: 16px; outline: none;
+  }
+  form input:focus, form textarea:focus { border-color: var(--accent); }
+  form textarea { resize: vertical; min-height: 110px; }
+
+  .socials { display: flex; gap: 12px; margin-top: 20px; }
+  .socials a { width: 42px; height: 42px; border-radius: 11px; border: 1px solid var(--border); background: var(--card); display: grid; place-items: center; font-size: 17px; transition: .2s; }
+  .socials a:hover { border-color: var(--accent); transform: translateY(-3px); color: var(--accent); }
+
+  /* ---------- FOOTER ---------- */
+  footer { border-top: 1px solid var(--border); padding: 30px 0; text-align: center; color: var(--muted); font-size: 14px; }
+
+  /* ---------- REVEAL ---------- */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s, transform .6s; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px) {
+    .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .avatar-wrap { margin-top: 30px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .skills-grid, .proj-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 38px; }
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0;
+      background: var(--bg-soft); border-bottom: 1px solid var(--border); padding: 18px 22px; gap: 16px;
+    }
+    .burger { display: grid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header>
+  <div class="container nav">
+    <a href="#hero" class="brand"><span class="dot">M</span> Mohinur.dev</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about" data-i="nav_about">Men haqimda</a>
+      <a href="#skills" data-i="nav_skills">Ko‘nikmalar</a>
+      <a href="#experience" data-i="nav_exp">Tajriba</a>
+      <a href="#education" data-i="nav_edu">Ta'lim</a>
+      <a href="#work" data-i="nav_work">Loyihalar</a>
+      <a href="#contact" data-i="nav_contact">Aloqa</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch">
+        <button data-lang="uz" class="active">UZ</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="ru">RU</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" title="Tema">🌙</button>
+      <button class="icon-btn burger" id="burger">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge"><span class="pulse"></span><span data-i="hero_badge">Ish uchun ochiq · Toshkent</span></span>
+      <h1 data-i="hero_title">Salom, men <span class="grad">Mohinur</span> 👋<br>Junior C# Developer & PM</h1>
+      <p class="lead" data-i="hero_lead">Backend tizimlar quraman va mahsulot jamoalarini boshqaraman. Hozirda Revo IT’da ParvozSIM eSIM platformasi ustida Project Manager sifatida ishlayman.</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn btn-primary" data-i="hero_cta1">✉️ Bog‘lanish</a>
+        <a href="#work" class="btn btn-ghost" data-i="hero_cta2">Loyihalarni ko‘rish</a>
+      </div>
+    </div>
+    <div class="avatar-wrap">
+      <div class="avatar" id="avatar">MM</div>
+      <div class="float-card fc-1">C#<div class="small">.NET / ASP.NET</div></div>
+      <div class="float-card fc-2">ParvozSIM<div class="small" data-i="fc_pm">PM · Revo IT</div></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stats reveal">
+      <div class="stat"><div class="num">3+</div><div class="lbl" data-i="stat1">Yillik tajriba</div></div>
+      <div class="stat"><div class="num">10+</div><div class="lbl" data-i="stat2">Bajarilgan loyihalar</div></div>
+      <div class="stat"><div class="num">1</div><div class="lbl" data-i="stat3">Boshqarilgan mahsulot</div></div>
+      <div class="stat"><div class="num">∞</div><div class="lbl" data-i="stat4">O‘rganishga ishtiyoq</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i="nav_about">Men haqimda</div>
+      <h2 data-i="about_h">Kod yozaman, mahsulotni boshqaraman</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p data-i="about_p1">Men C# va .NET ekotizimida ishlovchi dasturchiman. ASP.NET Core orqali backend API’lar, ma’lumotlar bazasi (SQL Server / PostgreSQL) bilan ishlash va biznes mantiqni qurish bo‘yicha tajribaga egaman.</p>
+        <p data-i="about_p2">Bugungi kunda Revo IT kompaniyasida ParvozSIM (eSIM) platformasida Project Manager sifatida texnik jamoa bilan mahsulotni rivojlantiraman — talablarni yig‘ish, vazifalarni rejalashtirish va yetkazib berishni nazorat qilish.</p>
+        <p data-i="about_p3">Maqsadim — toza, ishonchli va kengaytiriladigan dasturiy yechimlar yaratish.</p>
+      </div>
+      <div class="info-list reveal">
+        <div class="row"><span class="k" data-i="info_loc">📍 Manzil</span><span class="v">Toshkent, O‘zbekiston</span></div>
+        <div class="row"><span class="k" data-i="info_role">💼 Lavozim</span><span class="v">PM · C# Developer</span></div>
+        <div class="row"><span class="k" data-i="info_company">🏢 Kompaniya</span><span class="v">Revo IT</span></div>
+        <div class="row"><span class="k" data-i="info_lang">🌐 Tillar</span><span class="v" data-i="info_lang_v">O‘zbek, Rus, Ingliz</span></div>
+        <div class="row"><span class="k" data-i="info_avail">🟢 Holat</span><span class="v" data-i="info_avail_v">Ofis / Gibrid / Masofadan</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i="nav_skills">Ko‘nikmalar</div>
+      <h2 data-i="skills_h">Texnik ko‘nikmalar</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3><span class="ic">⚙️</span> Dasturlash</h3>
+        <div class="bar"><div class="top"><span>C# (asoslar)</span><span>45%</span></div><div class="track"><div class="fill" data-w="45"></div></div></div>
+        <div class="bar"><div class="top"><span>OOP asoslari</span><span>40%</span></div><div class="track"><div class="fill" data-w="40"></div></div></div>
+        <div class="bar"><div class="top"><span>ASP.NET Core</span><span>25%</span></div><div class="track"><div class="fill" data-w="25"></div></div></div>
+        <div class="bar"><div class="top"><span>Git / GitHub</span><span>50%</span></div><div class="track"><div class="fill" data-w="50"></div></div></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="ic">🗄️</span> Ma'lumotlar bazasi & Tools</h3>
+        <div class="bar"><div class="top"><span>SQL</span><span>55%</span></div><div class="track"><div class="fill" data-w="55"></div></div></div>
+        <div class="bar"><div class="top"><span>SQL Server</span><span>45%</span></div><div class="track"><div class="fill" data-w="45"></div></div></div>
+        <div class="bar"><div class="top"><span>Visual Studio</span><span>60%</span></div><div class="track"><div class="fill" data-w="60"></div></div></div>
+        <div class="bar"><div class="top"><span>Algoritmlar (asoslar)</span><span>40%</span></div><div class="track"><div class="fill" data-w="40"></div></div></div>
+      </div>
+      <div class="skill-card reveal">
+        <h3><span class="ic">🧭</span> Product & Soft</h3>
+        <div class="bar"><div class="top" data-i="sk_pm"><span>Project Management</span><span>88%</span></div><div class="track"><div class="fill" data-w="88"></div></div></div>
+        <div class="bar"><div class="top" data-i="sk_agile"><span>Agile / Scrum</span><span>82%</span></div><div class="track"><div class="fill" data-w="82"></div></div></div>
+        <div class="bar"><div class="top" data-i="sk_team"><span>Jamoa boshqaruvi</span><span>85%</span></div><div class="track"><div class="fill" data-w="85"></div></div></div>
+        <div class="bar"><div class="top" data-i="sk_comm"><span>Muloqot</span><span>90%</span></div><div class="track"><div class="fill" data-w="90"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i="nav_exp">Tajriba</div>
+      <h2 data-i="exp_h">Ish tajribasi</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="date" data-i="exp1_date">2026-yil may — Hozirgacha</div>
+        <h3 data-i="exp1_role">Project Manager — ParvozSIM</h3>
+        <div class="org">Revo IT</div>
+        <p data-i="exp1_desc">ParvozSIM eSIM platformasini boshqaraman: talablarni tahlil qilish, jamoa bilan rejalashtirish, UI/UX takomillashtirish va mahsulotni yetkazib berish nazorati.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="date" data-i="exp2_date">2 oy</div>
+        <h3 data-i="exp2_role">Support — Mobilock</h3>
+        <div class="org" data-i="exp2_org">Asaxiy</div>
+        <p data-i="exp2_desc">Asaxiy’ning Mobilock loyihasida texnik qo‘llab-quvvatlash (support) bo‘yicha ishladim — mijozlarga yordam berish va muammolarni hal qilish.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="date" data-i="exp3_date">2 oy</div>
+        <h3 data-i="exp3_role">Dispatcher — Rx2Go</h3>
+        <div class="org" data-i="exp3_org">Logistika</div>
+        <p data-i="exp3_desc">Rx2Go logistika loyihasida dispatcher sifatida ishladim — yetkazib berishlarni muvofiqlashtirish va jarayonlarni nazorat qilish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDUCATION ===== -->
+<section id="education">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i="nav_edu">Ta'lim</div>
+      <h2 data-i="edu_h">Ta'lim</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="date" data-i="edu1_date">2021 — 2025</div>
+        <h3 data-i="edu1_role">Iqtisodiyot va menejment fakulteti</h3>
+        <div class="org" data-i="edu1_org">Toshkent axborot texnologiyalari universiteti (TATU)</div>
+        <p data-i="edu1_desc">Bakalavr darajasini tamomladim. Iqtisodiyot, menejment va loyiha boshqaruvi bo‘yicha bilim oldim — bu PM faoliyatim uchun mustahkam poydevor bo‘ldi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORK / PROJECTS ===== -->
+<section id="work" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i="nav_work">Loyihalar</div>
+      <h2 data-i="work_h">Tanlangan loyihalar</h2>
+    </div>
+    <div class="proj-grid">
+      <a class="proj reveal" href="https://parvozsim.uz" target="_blank" rel="noopener"><div class="thumb">eSIM</div><div class="body"><span class="tag">Product · PM</span><h3>ParvozSIM</h3><p data-i="proj1">O‘zbekiston uchun eSIM platformasi — sayohatchilarga raqamli SIM kartalar.</p><span class="go" data-i="go">Saytni ochish ↗</span></div></a>
+      <a class="proj reveal" href="https://github.com/mohinur18" target="_blank" rel="noopener"><div class="thumb">API</div><div class="body"><span class="tag">Backend · C#</span><h3 data-i="proj2_t">REST API xizmati</h3><p data-i="proj2">ASP.NET Core asosidagi backend API — autentifikatsiya, ma’lumotlar bazasi va biznes mantiq.</p><span class="go" data-i="go_gh">GitHub’da ko‘rish ↗</span></div></a>
+      <a class="proj reveal" href="https://github.com/mohinur18" target="_blank" rel="noopener"><div class="thumb">CRM</div><div class="body"><span class="tag">Web App</span><h3 data-i="proj3_t">CRM tizimi</h3><p data-i="proj3">Mijozlar va buyurtmalarni boshqarish uchun ichki tizim.</p><span class="go" data-i="go_gh">GitHub’da ko‘rish ↗</span></div></a>
+      <a class="proj reveal" href="https://github.com/mohinur18" target="_blank" rel="noopener"><div class="thumb">BOT</div><div class="body"><span class="tag">Integration</span><h3 data-i="proj4_t">Telegram Bot</h3><p data-i="proj4">Xizmatlarni avtomatlashtirish uchun bot integratsiyasi.</p><span class="go" data-i="go_gh">GitHub’da ko‘rish ↗</span></div></a>
+      <a class="proj reveal" href="https://github.com/mohinur18" target="_blank" rel="noopener"><div class="thumb">DB</div><div class="body"><span class="tag">Database</span><h3 data-i="proj5_t">Ma’lumotlar bazasi loyihasi</h3><p data-i="proj5">SQL Server / PostgreSQL bilan optimal sxema va so‘rovlar.</p><span class="go" data-i="go_gh">GitHub’da ko‘rish ↗</span></div></a>
+      <a class="proj reveal" href="https://github.com/mohinur18" target="_blank" rel="noopener"><div class="thumb">WEB</div><div class="body"><span class="tag">Frontend</span><h3 data-i="proj6_t">Veb sahifa</h3><p data-i="proj6">Bu portfolio sahifasi — HTML, CSS va JavaScript asosida.</p><span class="go" data-i="go_gh">GitHub’da ko‘rish ↗</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i="nav_contact">Aloqa</div>
+      <h2 data-i="contact_h">Keling, bog‘lanamiz</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <a class="contact-card" href="mailto:muhammadjonovamohinur36@gmail.com">
+          <span class="ic">✉️</span><div><div class="k">Email</div><div class="v">muhammadjonovamohinur36@gmail.com</div></div>
+        </a>
+        <a class="contact-card" href="tel:+998903047200">
+          <span class="ic">📞</span><div><div class="k" data-i="c_phone">Telefon</div><div class="v">+998 90 304 72 00</div></div>
+        </a>
+        <a class="contact-card" href="https://t.me/mp18m" target="_blank">
+          <span class="ic">✈️</span><div><div class="k">Telegram</div><div class="v">@mp18m</div></div>
+        </a>
+        <a class="contact-card" href="https://github.com/mohinur18" target="_blank">
+          <span class="ic">🐙</span><div><div class="k">GitHub</div><div class="v">github.com/mohinur18</div></div>
+        </a>
+        <div class="socials">
+          <a href="https://github.com/mohinur18" target="_blank" title="GitHub">🐙</a>
+          <a href="https://linkedin.com/" target="_blank" title="LinkedIn">in</a>
+          <a href="https://t.me/mp18m" target="_blank" title="Telegram">✈️</a>
+          <a href="https://instagram.com/" target="_blank" title="Instagram">📷</a>
+        </div>
+      </div>
+      <form class="reveal" onsubmit="event.preventDefault(); alert('Rahmat! Xabaringiz qabul qilindi (demo).'); this.reset();">
+        <label data-i="f_name">Ismingiz</label>
+        <input type="text" required placeholder="Ism Familiya" />
+        <label>Email</label>
+        <input type="email" required placeholder="email@example.com" />
+        <label data-i="f_msg">Xabar</label>
+        <textarea required placeholder="..."></textarea>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;" data-i="f_send">Yuborish</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2024–2026 Mohinur Muhammadjonova. <span data-i="footer">Barcha huquqlar himoyalangan.</span></div>
+</footer>
+
+<script>
+  // ---------- THEME ----------
+  const themeBtn = document.getElementById('themeBtn');
+  const root = document.documentElement;
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'light' ? '☀️' : '🌙';
+    try { localStorage.setItem('theme', t); } catch(e){}
+  }
+  setTheme((function(){ try { return localStorage.getItem('theme') || 'dark'; } catch(e){ return 'dark'; }})());
+  themeBtn.onclick = () => setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+
+  // ---------- BURGER ----------
+  document.getElementById('burger').onclick = () => document.getElementById('navLinks').classList.toggle('open');
+  document.querySelectorAll('#navLinks a').forEach(a => a.onclick = () => document.getElementById('navLinks').classList.remove('open'));
+
+  // ---------- REVEAL ON SCROLL ----------
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('show');
+        e.target.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w + '%');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ---------- LANGUAGE ----------
+  const I18N = {
+    uz: {
+      nav_about:"Men haqimda", nav_skills:"Ko‘nikmalar", nav_exp:"Tajriba", nav_work:"Loyihalar", nav_contact:"Aloqa",
+      hero_badge:"Ish uchun ochiq · Toshkent",
+      hero_title:'Salom, men <span class="grad">Mohinur</span> 👋<br>Junior C# Developer & PM',
+      hero_lead:"Backend tizimlar quraman va mahsulot jamoalarini boshqaraman. Hozirda Revo IT’da ParvozSIM eSIM platformasi ustida Project Manager sifatida ishlayman.",
+      hero_cta1:"✉️ Bog‘lanish", hero_cta2:"Loyihalarni ko‘rish",
+      fc_pm:"PM · Revo IT",
+      stat1:"Yillik tajriba", stat2:"Bajarilgan loyihalar", stat3:"Boshqarilgan mahsulot", stat4:"O‘rganishga ishtiyoq",
+      about_h:"Kod yozaman, mahsulotni boshqaraman",
+      about_p1:"Men C# va .NET ekotizimida ishlovchi dasturchiman. ASP.NET Core orqali backend API’lar, ma’lumotlar bazasi (SQL Server / PostgreSQL) bilan ishlash va biznes mantiqni qurish bo‘yicha tajribaga egaman.",
+      about_p2:"Bugungi kunda Revo IT kompaniyasida ParvozSIM (eSIM) platformasida Project Manager sifatida texnik jamoa bilan mahsulotni rivojlantiraman — talablarni yig‘ish, vazifalarni rejalashtirish va yetkazib berishni nazorat qilish.",
+      about_p3:"Maqsadim — toza, ishonchli va kengaytiriladigan dasturiy yechimlar yaratish.",
+      info_loc:"📍 Manzil", info_role:"💼 Lavozim", info_company:"🏢 Kompaniya", info_lang:"🌐 Tillar", info_lang_v:"O‘zbek, Rus, Ingliz", info_avail:"🟢 Holat", info_avail_v:"Ofis / Gibrid / Masofadan",
+      skills_h:"Texnik ko‘nikmalar",
+      exp_h:"Ish tajribasi",
+      nav_edu:"Ta'lim", edu_h:"Ta'lim",
+      edu1_date:"2021 — 2025", edu1_role:"Iqtisodiyot va menejment fakulteti", edu1_org:"Toshkent axborot texnologiyalari universiteti (TATU)", edu1_desc:"Bakalavr darajasini tamomladim. Iqtisodiyot, menejment va loyiha boshqaruvi bo‘yicha bilim oldim — bu PM faoliyatim uchun mustahkam poydevor bo‘ldi.",
+      exp1_date:"2026-yil may — Hozirgacha", exp1_role:"Project Manager — ParvozSIM", exp1_desc:"ParvozSIM eSIM platformasini boshqaraman: talablarni tahlil qilish, jamoa bilan rejalashtirish, UI/UX takomillashtirish va mahsulotni yetkazib berish nazorati.",
+      exp2_date:"2 oy", exp2_role:"Support — Mobilock", exp2_org:"Asaxiy", exp2_desc:"Asaxiy’ning Mobilock loyihasida texnik qo‘llab-quvvatlash (support) bo‘yicha ishladim — mijozlarga yordam berish va muammolarni hal qilish.",
+      exp3_date:"2 oy", exp3_role:"Dispatcher — Rx2Go", exp3_org:"Logistika", exp3_desc:"Rx2Go logistika loyihasida dispatcher sifatida ishladim — yetkazib berishlarni muvofiqlashtirish va jarayonlarni nazorat qilish.",
+      work_h:"Tanlangan loyihalar",
+      proj1:"O‘zbekiston uchun eSIM platformasi — sayohatchilarga raqamli SIM kartalar.",
+      proj2_t:"REST API xizmati", proj2:"ASP.NET Core asosidagi backend API — autentifikatsiya, ma’lumotlar bazasi va biznes mantiq.",
+      proj3_t:"CRM tizimi", proj3:"Mijozlar va buyurtmalarni boshqarish uchun ichki tizim.",
+      proj4_t:"Telegram Bot", proj4:"Xizmatlarni avtomatlashtirish uchun bot integratsiyasi.",
+      proj5_t:"Ma’lumotlar bazasi loyihasi", proj5:"SQL Server / PostgreSQL bilan optimal sxema va so‘rovlar.",
+      proj6_t:"Veb sahifa", proj6:"Bu portfolio sahifasi — HTML, CSS va JavaScript asosida.",
+      go:"Saytni ochish ↗", go_gh:"GitHub’da ko‘rish ↗",
+      contact_h:"Keling, bog‘lanamiz", c_phone:"Telefon",
+      f_name:"Ismingiz", f_msg:"Xabar", f_send:"Yuborish",
+      footer:"Barcha huquqlar himoyalangan."
+    },
+    en: {
+      nav_about:"About", nav_skills:"Skills", nav_exp:"Experience", nav_work:"Work", nav_contact:"Contact",
+      hero_badge:"Open to work · Tashkent",
+      hero_title:'Hi, I’m <span class="grad">Mohinur</span> 👋<br>Junior C# Developer & PM',
+      hero_lead:"I build backend systems and lead product teams. Currently a Project Manager at Revo IT, working on the ParvozSIM eSIM platform.",
+      hero_cta1:"✉️ Get in touch", hero_cta2:"View projects",
+      fc_pm:"PM · Revo IT",
+      stat1:"Years of experience", stat2:"Completed projects", stat3:"Product led", stat4:"Passion to learn",
+      about_h:"I write code and manage products",
+      about_p1:"I’m a developer working in the C# and .NET ecosystem. I have experience building backend APIs with ASP.NET Core, working with databases (SQL Server / PostgreSQL), and implementing business logic.",
+      about_p2:"Today I work at Revo IT as a Project Manager on the ParvozSIM (eSIM) platform, growing the product together with the engineering team — gathering requirements, planning tasks, and overseeing delivery.",
+      about_p3:"My goal is to build clean, reliable, and scalable software solutions.",
+      info_loc:"📍 Location", info_role:"💼 Role", info_company:"🏢 Company", info_lang:"🌐 Languages", info_lang_v:"Uzbek, Russian, English", info_avail:"🟢 Status", info_avail_v:"On-site / Hybrid / Remote",
+      skills_h:"Technical skills",
+      exp_h:"Work experience",
+      nav_edu:"Education", edu_h:"Education",
+      edu1_date:"2021 — 2025", edu1_role:"Faculty of Economics and Management", edu1_org:"Tashkent University of Information Technologies (TUIT)", edu1_desc:"Earned a bachelor’s degree. Studied economics, management, and project management — a solid foundation for my work as a PM.",
+      exp1_date:"May 2026 — Present", exp1_role:"Project Manager — ParvozSIM", exp1_desc:"I manage the ParvozSIM eSIM platform: analyzing requirements, planning with the team, improving UI/UX, and overseeing product delivery.",
+      exp2_date:"2 months", exp2_role:"Support — Mobilock", exp2_org:"Asaxiy", exp2_desc:"Worked in technical support on Asaxiy’s Mobilock project — helping customers and resolving issues.",
+      exp3_date:"2 months", exp3_role:"Dispatcher — Rx2Go", exp3_org:"Logistics", exp3_desc:"Worked as a dispatcher on the Rx2Go logistics project — coordinating deliveries and overseeing processes.",
+      work_h:"Selected projects",
+      proj1:"An eSIM platform for Uzbekistan — digital SIM cards for travelers.",
+      proj2_t:"REST API service", proj2:"A backend API on ASP.NET Core — authentication, database, and business logic.",
+      proj3_t:"CRM system", proj3:"An internal system to manage clients and orders.",
+      proj4_t:"Telegram Bot", proj4:"Bot integration to automate services.",
+      proj5_t:"Database project", proj5:"Optimal schema and queries with SQL Server / PostgreSQL.",
+      proj6_t:"Web page", proj6:"This portfolio page — built with HTML, CSS, and JavaScript.",
+      go:"Open site ↗", go_gh:"View on GitHub ↗",
+      contact_h:"Let’s connect", c_phone:"Phone",
+      f_name:"Your name", f_msg:"Message", f_send:"Send",
+      footer:"All rights reserved."
+    },
+    ru: {
+      nav_about:"Обо мне", nav_skills:"Навыки", nav_exp:"Опыт", nav_work:"Проекты", nav_contact:"Контакты",
+      hero_badge:"Открыта к работе · Ташкент",
+      hero_title:'Привет, я <span class="grad">Мохинур</span> 👋<br>Junior C# разработчик & PM',
+      hero_lead:"Создаю бэкенд-системы и руковожу продуктовыми командами. Сейчас работаю Project Manager в Revo IT над eSIM-платформой ParvozSIM.",
+      hero_cta1:"✉️ Связаться", hero_cta2:"Смотреть проекты",
+      fc_pm:"PM · Revo IT",
+      stat1:"Лет опыта", stat2:"Завершённых проектов", stat3:"Продукт под управлением", stat4:"Стремление учиться",
+      about_h:"Пишу код и управляю продуктом",
+      about_p1:"Я разработчик в экосистеме C# и .NET. Имею опыт создания бэкенд-API на ASP.NET Core, работы с базами данных (SQL Server / PostgreSQL) и реализации бизнес-логики.",
+      about_p2:"Сегодня я работаю в Revo IT как Project Manager над платформой ParvozSIM (eSIM), развивая продукт вместе с командой — сбор требований, планирование задач и контроль поставки.",
+      about_p3:"Моя цель — создавать чистые, надёжные и масштабируемые программные решения.",
+      info_loc:"📍 Локация", info_role:"💼 Должность", info_company:"🏢 Компания", info_lang:"🌐 Языки", info_lang_v:"Узбекский, Русский, Английский", info_avail:"🟢 Статус", info_avail_v:"Офис / Гибрид / Удалённо",
+      skills_h:"Технические навыки",
+      exp_h:"Опыт работы",
+      nav_edu:"Образование", edu_h:"Образование",
+      edu1_date:"2021 — 2025", edu1_role:"Факультет экономики и менеджмента", edu1_org:"Ташкентский университет информационных технологий (TUIT)", edu1_desc:"Получила степень бакалавра. Изучала экономику, менеджмент и управление проектами — прочная основа для работы PM.",
+      exp1_date:"Май 2026 — Настоящее время", exp1_role:"Project Manager — ParvozSIM", exp1_desc:"Управляю платформой ParvozSIM eSIM: анализ требований, планирование с командой, улучшение UI/UX и контроль поставки продукта.",
+      exp2_date:"2 месяца", exp2_role:"Support — Mobilock", exp2_org:"Asaxiy", exp2_desc:"Работала в технической поддержке на проекте Mobilock компании Asaxiy — помощь клиентам и решение проблем.",
+      exp3_date:"2 месяца", exp3_role:"Диспетчер — Rx2Go", exp3_org:"Логистика", exp3_desc:"Работала диспетчером на логистическом проекте Rx2Go — координация доставок и контроль процессов.",
+      work_h:"Избранные проекты",
+      proj1:"eSIM-платформа для Узбекистана — цифровые SIM-карты для путешественников.",
+      proj2_t:"REST API сервис", proj2:"Бэкенд-API на ASP.NET Core — аутентификация, база данных и бизнес-логика.",
+      proj3_t:"CRM система", proj3:"Внутренняя система для управления клиентами и заказами.",
+      proj4_t:"Telegram бот", proj4:"Интеграция бота для автоматизации сервисов.",
+      proj5_t:"Проект базы данных", proj5:"Оптимальная схема и запросы с SQL Server / PostgreSQL.",
+      proj6_t:"Веб-страница", proj6:"Эта страница-портфолио — на HTML, CSS и JavaScript.",
+      go:"Открыть сайт ↗", go_gh:"Смотреть на GitHub ↗",
+      contact_h:"Давайте свяжемся", c_phone:"Телефон",
+      f_name:"Ваше имя", f_msg:"Сообщение", f_send:"Отправить",
+      footer:"Все права защищены."
+    }
+  };
+  function applyLang(lang) {
+    const dict = I18N[lang]; if (!dict) return;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i]').forEach(el => {
+      const key = el.getAttribute('data-i');
+      if (dict[key] != null) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('.lang-switch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    try { localStorage.setItem('lang', lang); } catch(e){}
+  }
+  document.querySelectorAll('.lang-switch button').forEach(b => b.onclick = () => applyLang(b.dataset.lang));
+  applyLang((function(){ try { return localStorage.getItem('lang') || 'uz'; } catch(e){ return 'uz'; }})());
+</script>
+</body>
+</html>
